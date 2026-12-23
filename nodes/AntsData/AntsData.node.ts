@@ -362,12 +362,20 @@ async function executeEndpoint(this: IExecuteFunctions, itemIndex: number): Prom
 			: undefined;
 		throw new NodeOperationError(
 			this.getNode(),
-			`Run ${runId} failed${firstError ? `: ${firstError}` : ''}`,
+			`Run ${runId} failed${firstError ? `: ${describeTargetError(firstError)}` : ''}`,
 			{ itemIndex },
 		);
 	}
 
 	return toItems(data, runId, flatten);
+}
+
+/** Target errors are objects like {category, code, message}. */
+function describeTargetError(error: unknown): string {
+	if (typeof error !== 'object' || error === null) return String(error);
+	const { message, code, category } = error as { message?: string; code?: string; category?: string };
+	const details = [category, code].filter(Boolean).join(' ');
+	return `${message ?? JSON.stringify(error)}${details ? ` (${details})` : ''}`;
 }
 
 /** Read the dynamic fields for the selected endpoint and convert them to API types. */

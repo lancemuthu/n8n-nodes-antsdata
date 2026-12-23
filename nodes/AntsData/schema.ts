@@ -115,5 +115,11 @@ export function buildEndpointProperties(): INodeProperties[] {
 export const endpointOptions = endpoints.map((ep) => ({
 	name: `${ep.platform} / ${ep.resource}`,
 	value: endpointKey(ep),
-	description: `${ep.family === 'serp' ? 'SERP' : 'Scraper'} · ${ep.path}`,
+	description: [
+		ep.family === 'serp' ? 'SERP' : 'Scraper',
+		ep.path,
+		ep.priceCredits ? `$${ep.priceCredits} per 1,000 records` : undefined,
+	]
+		.filter(Boolean)
+		.join(' · '),
 }));

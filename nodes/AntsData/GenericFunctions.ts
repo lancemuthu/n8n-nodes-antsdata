@@ -170,12 +170,18 @@ export function validateFields(
 	for (const [start, end] of [
 		['startDate', 'endDate'],
 		['reviewStartDate', 'reviewEndDate'],
+		['createdStartDate', 'createdEndDate'],
 	]) {
 		const s = values[start];
 		const e = values[end];
 		if (typeof s === 'string' && typeof e === 'string' && s && e && s > e) {
 			throw new NodeOperationError(this.getNode(), `${start} must be on or before ${end}`);
 		}
+	}
+
+	const { startPage, endPage } = values;
+	if (typeof startPage === 'number' && typeof endPage === 'number' && startPage > endPage) {
+		throw new NodeOperationError(this.getNode(), 'startPage must be less than or equal to endPage');
 	}
 }
 

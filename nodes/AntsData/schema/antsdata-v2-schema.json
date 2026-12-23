@@ -813,6 +813,7 @@
           "required": false
         }
       ],
+      "priceCredits": "1",
       "docsUrl": "https://antsdata.com/en/scraping-academy/google-serp-api/google-ads-transparency-ad-creatives-by-domain-or-keyword/",
       "crossFieldRules": [
         "startDate must be ≤ endDate."
@@ -867,6 +868,7 @@
           "required": false
         }
       ],
+      "priceCredits": "1",
       "docsUrl": "https://antsdata.com/en/scraping-academy/google-serp-api/google-maps-discover-by-query/",
       "docNotes": "docs mark countryCode as required (default us), but v2 validates only query as required"
     },
@@ -909,6 +911,7 @@
           "required": false
         }
       ],
+      "priceCredits": "1",
       "docsUrl": "https://antsdata.com/en/scraping-academy/google-serp-api/google-news-discover-by-keyword/"
     },
     {
@@ -945,6 +948,7 @@
           "required": false
         }
       ],
+      "priceCredits": "1",
       "docsUrl": "https://antsdata.com/en/scraping-academy/google-serp-api/google-shopping-discover-by-query/"
     },
     {
@@ -986,6 +990,7 @@
           "required": false
         }
       ],
+      "priceCredits": "1",
       "docsUrl": "https://antsdata.com/en/scraping-academy/google-serp-api/google-web-search-discover-by-query/",
       "docNotes": "docs mark searchType as required (default web), but v2 validates only query as required"
     },
@@ -2687,6 +2692,7 @@
           "required": true
         }
       ],
+      "priceCredits": "1",
       "docsUrl": "https://antsdata.com/en/scraping-academy/google-serp-api/ads-advertiser/"
     },
     {
@@ -2703,6 +2709,7 @@
           "required": true
         }
       ],
+      "priceCredits": "1",
       "docsUrl": "https://antsdata.com/en/scraping-academy/google-serp-api/ads-suggestions/"
     }
   ]
