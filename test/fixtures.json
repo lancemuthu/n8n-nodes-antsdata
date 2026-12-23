@@ -1,0 +1,380 @@
+{
+  "amazon-scraper/category-urls": {
+    "categoryUrl": "https://www.amazon.com/gp/bestsellers",
+    "resultLimit": 20
+  },
+  "amazon-scraper/comments": {
+    "productUrl": "https://www.amazon.com/dp/B0CHHSFMRL"
+  },
+  "amazon-scraper/product": {
+    "marketplaceCountryCode": "us",
+    "postalCode": "10001",
+    "productUrl": "https://www.amazon.com/dp/B0BP9MDCQZ"
+  },
+  "amazon-scraper/search": {
+    "endPage": 1,
+    "query": "wireless earbuds"
+  },
+  "amazon-scraper/sellers": {
+    "marketplaceCountryCode": "us",
+    "sellerUrl": "https://www.amazon.com/sp?seller=A2L77EE7U53NWQ"
+  },
+  "ebay-scraper/product": {
+    "productUrl": "https://www.ebay.co.uk/itm/256625113598",
+    "resultLimit": 1
+  },
+  "ebay-scraper/search": {
+    "query": "airpods pro"
+  },
+  "facebook-scraper/ads-library": {
+    "activeStatus": "active",
+    "adCountryCodes": [
+      "US"
+    ],
+    "adType": "ALL",
+    "resultLimit": 20,
+    "searchTerms": [
+      "nike"
+    ]
+  },
+  "facebook-scraper/group-posts": {
+    "groupUrl": "https://www.facebook.com/groups/spacehipsters"
+  },
+  "facebook-scraper/page-posts": {
+    "pageUrl": "https://www.facebook.com/nasa",
+    "resultLimit": 10
+  },
+  "facebook-scraper/post-comments": {
+    "postUrl": "https://www.facebook.com/groups/spacehipsters/posts/24009276888690535",
+    "resultLimit": 20
+  },
+  "github-scraper/pr-issue": {
+    "includeComments": true,
+    "repositoryFullName": "octocat/Hello-World",
+    "resultLimit": 100,
+    "since": "2026-11-25T00:00:00Z"
+  },
+  "github-scraper/repo-discover": {
+    "createdEndDate": "2026-11-26",
+    "createdStartDate": "2026-11-01",
+    "languages": [
+      "Python"
+    ],
+    "query": "python",
+    "resultLimit": 100
+  },
+  "github-scraper/repo-metadata": {
+    "includeLanguages": true,
+    "repositoryFullName": "octocat/Hello-World"
+  },
+  "github-scraper/repo-mirror": {
+    "repositoryFullName": "octocat/Hello-World"
+  },
+  "google-scraper/ads-advertiser": {
+    "advertiserId": "AR17828074650563772417"
+  },
+  "google-scraper/ads-creatives": {
+    "endDate": "2026-08-01",
+    "platform": 1,
+    "query": "nike.com",
+    "regions": [
+      "us"
+    ],
+    "resultLimit": 50,
+    "startDate": "2025-01-01"
+  },
+  "google-scraper/ads-suggestions": {
+    "query": "nike"
+  },
+  "google-scraper/maps": {
+    "interfaceLanguage": "en",
+    "latitude": 40.7128,
+    "longitude": -74.006,
+    "query": "coffee shop",
+    "resultLimit": 10,
+    "reviewsLimit": 5
+  },
+  "google-scraper/news": {
+    "interfaceLanguage": "en",
+    "query": "artificial intelligence"
+  },
+  "google-scraper/search": {
+    "domain": "com",
+    "geoLocation": "California, United States",
+    "interfaceLanguage": "en",
+    "page": 1,
+    "query": "best running shoes 2024",
+    "searchType": "web"
+  },
+  "google-scraper/shopping": {
+    "geoLocation": "California, United States",
+    "interfaceLanguage": "en",
+    "query": "wireless earbuds"
+  },
+  "google/ads-advertiser": {
+    "advertiserId": "AR17828074650563772417"
+  },
+  "google/ads-creatives": {
+    "endDate": "2026-08-01",
+    "platform": 1,
+    "query": "nike.com",
+    "startDate": "2025-01-01"
+  },
+  "google/ads-suggestions": {
+    "query": "nike"
+  },
+  "google/maps": {
+    "latitude": 40.7128,
+    "longitude": -74.006,
+    "query": "coffee shop"
+  },
+  "google/news": {
+    "interfaceLanguage": "en",
+    "query": "artificial intelligence"
+  },
+  "google/search": {
+    "geoLocation": "California, United States",
+    "page": 1,
+    "query": "best running shoes 2024"
+  },
+  "google/shopping": {
+    "geoLocation": "California, United States",
+    "interfaceLanguage": "en",
+    "query": "wireless earbuds"
+  },
+  "instagram-scraper/comments": {
+    "postRef": "CcGyvbhJbk8",
+    "resultLimit": 30
+  },
+  "instagram-scraper/posts": {
+    "resultLimit": 20,
+    "username": "nasa"
+  },
+  "instagram-scraper/profile": {
+    "username": "nasa"
+  },
+  "instagram-scraper/reels": {
+    "resultLimit": 10,
+    "username": "nasa"
+  },
+  "instagram-scraper/stories": {
+    "resultLimit": 10,
+    "username": "nike"
+  },
+  "linkedin-scraper/company": {
+    "companyUrl": "https://www.linkedin.com/company/microsoft"
+  },
+  "linkedin-scraper/jobs": {
+    "jobType": "FULL_TIME",
+    "location": "United States",
+    "query": "software engineer",
+    "resultLimit": 20
+  },
+  "linkedin-scraper/posts": {
+    "profileUrl": "https://www.linkedin.com/in/williamhgates",
+    "resultLimit": 10
+  },
+  "linkedin-scraper/posts-company": {
+    "companyUrl": "https://www.linkedin.com/company/microsoft",
+    "resultLimit": 10
+  },
+  "linkedin-scraper/profile": {
+    "profileUrl": "https://www.linkedin.com/in/williamhgates"
+  },
+  "mercadolivre-scraper/product": {
+    "productRef": "https://www.mercadolivre.com.br/kit-profissional-46-pecas-aco-crv-completo-com-maleta-soquete-14-chave-catraca-para-carro-moto-casa/p/MLB39940492?pdp_filters=seller_id%3A3272070945"
+  },
+  "mercadolivre-scraper/reviews": {
+    "productRef": "https://www.mercadolivre.com.br/kit-profissional-46-pecas-aco-crv-completo-com-maleta-soquete-14-chave-catraca-para-carro-moto-casa/p/MLB39940492?pdp_filters=seller_id%3A3272070945",
+    "reviewTimeRange": "last_7_days"
+  },
+  "naukri-scraper/company": {
+    "companyUrl": "https://www.naukri.com/infosys-overview-13832",
+    "resultLimit": 1
+  },
+  "naukri-scraper/job": {
+    "jobUrl": "https://www.naukri.com/job-listings-senior-software-engineer-infosys-bengaluru-3-to-6-years-010926500001",
+    "resultLimit": 20
+  },
+  "naukri-scraper/search": {
+    "experience": [
+      "3"
+    ],
+    "locations": [
+      "Bengaluru"
+    ],
+    "query": "backend engineer"
+  },
+  "pinterest-scraper/ads": {
+    "advertiserName": "Nike",
+    "endDate": "2026-08-01",
+    "pageSize": 50,
+    "startDate": "2026-07-01"
+  },
+  "pinterest-scraper/email": {
+    "countryCode": "US",
+    "domains": [
+      "gmail.com"
+    ],
+    "profileLimit": 20,
+    "query": "nail salon"
+  },
+  "pinterest-scraper/posts": {
+    "countryCode": "US",
+    "resultLimit": 20,
+    "targetRef": "home decor"
+  },
+  "pinterest-scraper/profiles": {
+    "countryCode": "US",
+    "exact": true,
+    "targetRef": "pinterest"
+  },
+  "pinterest-scraper/trends-featured": {
+    "interests": [
+      "HOME_DECOR"
+    ],
+    "marketCodes": [
+      "US"
+    ]
+  },
+  "pinterest-scraper/trends-search": {
+    "include": [
+      "outfit"
+    ],
+    "itemsPerShard": 50,
+    "marketCodes": [
+      "US"
+    ],
+    "types": [
+      "growing"
+    ]
+  },
+  "pinterest-scraper/trends-shopping": {
+    "events": [
+      "engagement"
+    ],
+    "itemsPerChart": 16,
+    "marketCodes": [
+      "US"
+    ],
+    "topOnly": true
+  },
+  "reddit-scraper/comments": {
+    "loaderLimit": 20,
+    "postRef": "https://www.reddit.com/r/AskReddit/comments/f08dxb/",
+    "sortBy": "top"
+  },
+  "reddit-scraper/community-posts": {
+    "includeDetails": false,
+    "resultLimit": 20,
+    "sortBy": "hot",
+    "subreddit": "python"
+  },
+  "reddit-scraper/search-posts": {
+    "query": "cats",
+    "resultLimit": 20,
+    "sortBy": "relevance",
+    "timeRange": "week"
+  },
+  "reddit-scraper/user-posts": {
+    "feed": "submitted",
+    "resultLimit": 10,
+    "sortBy": "new",
+    "username": "spez"
+  },
+  "snapchat-scraper/ads": {
+    "adCountryCode": "FR",
+    "advertiserName": "Nike",
+    "resultLimit": 20
+  },
+  "snapchat-scraper/email": {
+    "countryCode": "US",
+    "domains": [
+      "gmail.com"
+    ],
+    "query": "fitness coach",
+    "resultLimit": 20
+  },
+  "snapchat-scraper/explore": {
+    "countryCode": "US",
+    "query": "dogs"
+  },
+  "snapchat-scraper/profile": {
+    "countryCode": "US",
+    "profileRef": "kyliejenner"
+  },
+  "snapchat-scraper/spotlight": {
+    "countryCode": "US",
+    "postRef": "https://www.snapchat.com/@lalilawrence/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYenNhcGZqa3JtAZ_Arr1JAZ_Arn4SAAAAAw"
+  },
+  "threads-scraper/posts": {
+    "commentSortBy": "TOP",
+    "postUrl": "https://www.threads.com/@zuck/post/DML_enxRaOq"
+  },
+  "threads-scraper/profiles": {
+    "postLimit": 20,
+    "profileUrl": "https://www.threads.com/@zuck"
+  },
+  "threads-scraper/user-posts": {
+    "includeComments": false,
+    "profileUrl": "https://www.threads.com/@zuck",
+    "resultLimit": 20
+  },
+  "tiktok-scraper/comments": {
+    "includeReplies": false,
+    "resultLimit": 20,
+    "videoUrl": "https://www.tiktok.com/@khaby.lame/video/7373714735310671136"
+  },
+  "tiktok-scraper/hashtag": {
+    "hashtag": "fyp"
+  },
+  "tiktok-scraper/profile": {
+    "username": "khaby.lame"
+  },
+  "tiktok-scraper/profile-url": {
+    "profileUrl": "https://www.tiktok.com/@khaby.lame"
+  },
+  "tiktok-scraper/search": {
+    "query": "street food"
+  },
+  "tiktok-scraper/videos": {
+    "sortBy": "recent",
+    "username": "khaby.lame"
+  },
+  "tokopedia-scraper/reviews": {
+    "productUrl": "https://www.tokopedia.com/lacook/cod-lacook-rak-3-susun-persegi-serbaguna-rak-3-tingkat-dapur-rak-3-lapis-segiempat-bumbu-dapur-rak-piring-1736393095829882227-1736393096053294451",
+    "reviewTimeRange": "last_30_days"
+  },
+  "tokopedia-scraper/shop-products": {
+    "shopUrl": "https://www.tokopedia.com/lacook"
+  },
+  "tokopedia-scraper/shop-reviews": {
+    "reviewTimeRange": "last_7_days",
+    "shopUrl": "https://www.tokopedia.com/lacook"
+  },
+  "x-scraper/posts": {
+    "resultLimit": 20,
+    "username": "nasa"
+  },
+  "x-scraper/profile": {
+    "postLimit": 10,
+    "username": "nasa"
+  },
+  "yahoo-shopping-scraper/product": {
+    "includeReviews": true,
+    "productUrl": "https://store.shopping.yahoo.co.jp/ankerdirect/d1202.html"
+  },
+  "yahoo-shopping-scraper/search": {
+    "query": "イヤホン"
+  },
+  "youtube-scraper/comments": {
+    "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+  },
+  "youtube-scraper/detail": {
+    "countryCode": "us",
+    "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+  },
+  "youtube-scraper/profiles": {
+    "channelUrl": "https://www.youtube.com/@NASA"
+  }
+}
