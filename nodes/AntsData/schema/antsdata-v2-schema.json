@@ -1,0 +1,2709 @@
+{
+  "schema": "antsdata-v2-input-schema",
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-21",
+  "apiBase": "https://api.antsdata.com",
+  "source": "AntsData v2 endpoint docs (Request params + Cross-field rules) + v2 empty-target validation probe 2026-12-21; price/defaultRecordLimit from MCP get_scraper (unverified)",
+  "notes": [
+    "targets/input fields listed here are the v2 names. Do not use MCP get_scraper names for v2 requests.",
+    "required=true means verified strictly required by the v2 validator (HTTP 4003 on empty target). Fields listed in anyOf are conditionally required: at least one of the group must be provided.",
+    "Inside a target, unknown keys are ignored by v2; missing required keys produce 4003 with data.fieldErrors[].path (e.g. targets[0].productUrl).",
+    "API-level options: scraper uses options.mode (req), options.recordLimit, options.budget (only when recordLimit=0), deliveries (async only). SERP uses {input, options} and does not support deliveries."
+  ],
+  "requestShapes": {
+    "scraper": {
+      "path": "/v2/scraper/{platform}/{resource}",
+      "body": {
+        "targets": "array<object> (min 1)",
+        "options": {
+          "mode": "sync|async (required)",
+          "recordLimit": "int (optional)",
+          "budget": "decimal string (optional; only with recordLimit=0)"
+        },
+        "deliveries": "array (optional; async only) [webhook]"
+      }
+    },
+    "serp": {
+      "path": "/v2/serp/{platform}/{resource}",
+      "body": {
+        "input": "object",
+        "options": {
+          "mode": "sync(default)|async",
+          "recordLimit": "int (optional)"
+        }
+      }
+    }
+  },
+  "endpoints": [
+    {
+      "platform": "amazon-scraper",
+      "resource": "category-urls",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/amazon-scraper/category-urls",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "categoryUrl",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "resultLimit",
+          "type": "number",
+          "required": false
+        }
+      ],
+      "priceCredits": "0.55",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/amazon-scraper/amazon-category-urls-discover-by-best-sellers-url/"
+    },
+    {
+      "platform": "amazon-scraper",
+      "resource": "product",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/amazon-scraper/product",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "productUrl",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "marketplaceCountryCode",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "postalCode",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "priceCredits": "0.55",
+      "defaultRecordLimit": 1,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/amazon-scraper/amazon-products-collect-by-url/"
+    },
+    {
+      "platform": "amazon-scraper",
+      "resource": "search",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/amazon-scraper/search",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "marketplaceSite",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "startPage",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "endPage",
+          "type": "number",
+          "required": false
+        }
+      ],
+      "priceCredits": "0.55",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/amazon-scraper/amazon-products-discover-by-keyword/",
+      "crossFieldRules": [
+        "startPage must be ≤ endPage."
+      ]
+    },
+    {
+      "platform": "amazon-scraper",
+      "resource": "sellers",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/amazon-scraper/sellers",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "sellerUrl",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "marketplaceCountryCode",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "priceCredits": "0.55",
+      "defaultRecordLimit": 1,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/amazon-scraper/amazon-sellers-collect-by-storefront-url/"
+    },
+    {
+      "platform": "ebay-scraper",
+      "resource": "product",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/ebay-scraper/product",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "productUrl",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "priceCredits": "2",
+      "defaultRecordLimit": 1,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/ebay-scraper/ebay-products-collect-by-url/"
+    },
+    {
+      "platform": "ebay-scraper",
+      "resource": "search",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/ebay-scraper/search",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "resultLimit",
+          "type": "number",
+          "required": false
+        }
+      ],
+      "priceCredits": "2",
+      "defaultRecordLimit": 20,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/ebay-scraper/ebay-search-search-listings/"
+    },
+    {
+      "platform": "facebook-scraper",
+      "resource": "ads-library",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/facebook-scraper/ads-library",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "adCountryCodes",
+          "type": "array",
+          "required": true
+        },
+        {
+          "name": "searchTerms",
+          "type": "array",
+          "required": false
+        },
+        {
+          "name": "pageIds",
+          "type": "array",
+          "required": false
+        },
+        {
+          "name": "resultLimit",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "adType",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "activeStatus",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "mediaType",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "startDate",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "endDate",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "anyOf": [
+        {
+          "fields": [
+            "searchTerms",
+            "pageIds"
+          ]
+        }
+      ],
+      "priceCredits": "1.2",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/facebook-scraper/facebook-ads-discover-by-country/",
+      "crossFieldRules": [
+        "At least one of searchTerms, pageIds is required.",
+        "startDate must be ≤ endDate."
+      ]
+    },
+    {
+      "platform": "facebook-scraper",
+      "resource": "post-comments",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/facebook-scraper/post-comments",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "postUrl",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "resultLimit",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "commentSortBy",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "includeReplies",
+          "type": "boolean",
+          "required": false
+        }
+      ],
+      "priceCredits": "1.2",
+      "defaultRecordLimit": 50,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/facebook-scraper/facebook-comments-collect-by-post/"
+    },
+    {
+      "platform": "facebook-scraper",
+      "resource": "group-posts",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/facebook-scraper/group-posts",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "groupUrl",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "resultLimit",
+          "type": "number",
+          "required": false
+        }
+      ],
+      "priceCredits": "1.2",
+      "defaultRecordLimit": 10,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/facebook-scraper/facebook-group-posts-collect-by-group-url/"
+    },
+    {
+      "platform": "facebook-scraper",
+      "resource": "page-posts",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/facebook-scraper/page-posts",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "pageUrl",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "resultLimit",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "maxPages",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "startDate",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "endDate",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "includeComments",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "commentLimit",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "commentSortBy",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "includeReplies",
+          "type": "boolean",
+          "required": false
+        }
+      ],
+      "priceCredits": "1.2",
+      "defaultRecordLimit": 50,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/facebook-scraper/facebook-page-posts-collect-by-page-url/",
+      "crossFieldRules": [
+        "commentLimit is required when includeComments = true.",
+        "startDate must be ≤ endDate."
+      ]
+    },
+    {
+      "platform": "github-scraper",
+      "resource": "pr-issue",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/github-scraper/pr-issue",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "repositoryFullName",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "since",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "resultLimit",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "includeComments",
+          "type": "boolean",
+          "required": false
+        }
+      ],
+      "priceCredits": "2",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/github-scraper/github-collaboration-pr-issue/"
+    },
+    {
+      "platform": "github-scraper",
+      "resource": "repo-discover",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/github-scraper/repo-discover",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "languages",
+          "type": "array",
+          "required": false
+        },
+        {
+          "name": "createdStartDate",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "createdEndDate",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "resultLimit",
+          "type": "number",
+          "required": false
+        }
+      ],
+      "priceCredits": "2",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/github-scraper/github-repositories-repository-discovery/",
+      "crossFieldRules": [
+        "createdStartDate must be ≤ createdEndDate."
+      ]
+    },
+    {
+      "platform": "github-scraper",
+      "resource": "repo-metadata",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/github-scraper/repo-metadata",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "repositoryFullName",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "includeLanguages",
+          "type": "boolean",
+          "required": false
+        }
+      ],
+      "priceCredits": "2",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/github-scraper/github-repositories-repository-metadata/"
+    },
+    {
+      "platform": "github-scraper",
+      "resource": "repo-mirror",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/github-scraper/repo-mirror",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "repositoryFullName",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "priceCredits": "2",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/github-scraper/github-repositories-repository-mirror/"
+    },
+    {
+      "platform": "google-scraper",
+      "resource": "ads-creatives",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/google-scraper/ads-creatives",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "advertiserId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "regions",
+          "type": "array",
+          "required": false
+        },
+        {
+          "name": "startDate",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "endDate",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "platform",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "resultLimit",
+          "type": "number",
+          "required": false
+        }
+      ],
+      "priceCredits": "1",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/google-scraper/google-ads-transparency-ad-creatives-by-domain-or-keyword/",
+      "crossFieldRules": [
+        "At least one of advertiserId, query is required.",
+        "startDate must be ≤ endDate."
+      ],
+      "docNotes": "docs Request params omit advertiserId; Cross-field rules references it and v2 accepts it",
+      "anyOf": [
+        {
+          "fields": [
+            "advertiserId",
+            "query"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "google-scraper",
+      "resource": "ads-suggestions",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/google-scraper/ads-suggestions",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "priceCredits": "1",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/google-scraper/google-ads-transparency-ad-suggestions-by-keyword/"
+    },
+    {
+      "platform": "google-scraper",
+      "resource": "ads-advertiser",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/google-scraper/ads-advertiser",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "advertiserId",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "priceCredits": "1",
+      "defaultRecordLimit": 1,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/google-scraper/google-ads-transparency-advertiser-details-by-id/"
+    },
+    {
+      "platform": "google-scraper",
+      "resource": "maps",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/google-scraper/maps",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "latitude",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "longitude",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "zoomLevel",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "countryCode",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "interfaceLanguage",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "openNow",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "minRating",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "includeDetails",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "resultLimit",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "reviewsLimit",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "pageToken",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "priceCredits": "1",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/google-scraper/google-maps-discover-by-query/",
+      "docNotes": "docs mark countryCode as required (default us), but v2 validates only query as required"
+    },
+    {
+      "platform": "google-scraper",
+      "resource": "news",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/google-scraper/news",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "geoLocation",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "interfaceLanguage",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "domain",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "page",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "timeRange",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "priceCredits": "1",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/google-scraper/google-news-discover-by-keyword/"
+    },
+    {
+      "platform": "google-scraper",
+      "resource": "shopping",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/google-scraper/shopping",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "geoLocation",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "interfaceLanguage",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "domain",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "page",
+          "type": "number",
+          "required": false
+        }
+      ],
+      "priceCredits": "1",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/google-scraper/google-shopping-discover-by-query/"
+    },
+    {
+      "platform": "google-scraper",
+      "resource": "search",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/google-scraper/search",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "searchType",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "geoLocation",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "interfaceLanguage",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "domain",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "priceCredits": "1",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/google-scraper/google-web-search-discover-by-query/"
+    },
+    {
+      "platform": "google",
+      "resource": "ads-creatives",
+      "family": "serp",
+      "method": "POST",
+      "path": "/v2/serp/google/ads-creatives",
+      "requestFieldContainer": "input",
+      "fields": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "regions",
+          "type": "array",
+          "required": false
+        },
+        {
+          "name": "startDate",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "endDate",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "platform",
+          "type": "number",
+          "required": false
+        }
+      ],
+      "docsUrl": "https://antsdata.com/en/scraping-academy/google-serp-api/google-ads-transparency-ad-creatives-by-domain-or-keyword/",
+      "crossFieldRules": [
+        "startDate must be ≤ endDate."
+      ]
+    },
+    {
+      "platform": "google",
+      "resource": "maps",
+      "family": "serp",
+      "method": "POST",
+      "path": "/v2/serp/google/maps",
+      "requestFieldContainer": "input",
+      "fields": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "latitude",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "longitude",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "zoomLevel",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "countryCode",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "interfaceLanguage",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "openNow",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "minRating",
+          "type": "number",
+          "required": false
+        }
+      ],
+      "docsUrl": "https://antsdata.com/en/scraping-academy/google-serp-api/google-maps-discover-by-query/",
+      "docNotes": "docs mark countryCode as required (default us), but v2 validates only query as required"
+    },
+    {
+      "platform": "google",
+      "resource": "news",
+      "family": "serp",
+      "method": "POST",
+      "path": "/v2/serp/google/news",
+      "requestFieldContainer": "input",
+      "fields": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "geoLocation",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "interfaceLanguage",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "domain",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "page",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "timeRange",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "docsUrl": "https://antsdata.com/en/scraping-academy/google-serp-api/google-news-discover-by-keyword/"
+    },
+    {
+      "platform": "google",
+      "resource": "shopping",
+      "family": "serp",
+      "method": "POST",
+      "path": "/v2/serp/google/shopping",
+      "requestFieldContainer": "input",
+      "fields": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "geoLocation",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "interfaceLanguage",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "domain",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "page",
+          "type": "number",
+          "required": false
+        }
+      ],
+      "docsUrl": "https://antsdata.com/en/scraping-academy/google-serp-api/google-shopping-discover-by-query/"
+    },
+    {
+      "platform": "google",
+      "resource": "search",
+      "family": "serp",
+      "method": "POST",
+      "path": "/v2/serp/google/search",
+      "requestFieldContainer": "input",
+      "fields": [
+        {
+          "name": "searchType",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "geoLocation",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "interfaceLanguage",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "domain",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "page",
+          "type": "number",
+          "required": false
+        }
+      ],
+      "docsUrl": "https://antsdata.com/en/scraping-academy/google-serp-api/google-web-search-discover-by-query/",
+      "docNotes": "docs mark searchType as required (default web), but v2 validates only query as required"
+    },
+    {
+      "platform": "instagram-scraper",
+      "resource": "comments",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/instagram-scraper/comments",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "postRef",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "resultLimit",
+          "type": "number",
+          "required": false
+        }
+      ],
+      "priceCredits": "1.2",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/instagram-scraper/instagram-comments-collect-by-post-identifier/"
+    },
+    {
+      "platform": "instagram-scraper",
+      "resource": "posts",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/instagram-scraper/posts",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "username",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "startDate",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "endDate",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "resultLimit",
+          "type": "number",
+          "required": false
+        }
+      ],
+      "priceCredits": "1.2",
+      "defaultRecordLimit": 50,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/instagram-scraper/instagram-posts-collect-by-username/",
+      "crossFieldRules": [
+        "startDate must be ≤ endDate."
+      ]
+    },
+    {
+      "platform": "instagram-scraper",
+      "resource": "profile",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/instagram-scraper/profile",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "username",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "priceCredits": "1.2",
+      "defaultRecordLimit": 1,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/instagram-scraper/instagram-profiles-collect-by-username/"
+    },
+    {
+      "platform": "instagram-scraper",
+      "resource": "reels",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/instagram-scraper/reels",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "username",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "resultLimit",
+          "type": "number",
+          "required": false
+        }
+      ],
+      "priceCredits": "1.2",
+      "defaultRecordLimit": 50,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/instagram-scraper/instagram-reels-collect-by-username/"
+    },
+    {
+      "platform": "linkedin-scraper",
+      "resource": "company",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/linkedin-scraper/company",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "companyUrl",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "priceCredits": "1.2",
+      "defaultRecordLimit": 1,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/linkedin-scraper/linkedin-companies-collect-by-url/"
+    },
+    {
+      "platform": "linkedin-scraper",
+      "resource": "jobs",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/linkedin-scraper/jobs",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "location",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "locationRadius",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "resultLimit",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "experienceLevel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "jobType",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "workplaceType",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "postedWithinDays",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "companyNames",
+          "type": "array",
+          "required": false
+        },
+        {
+          "name": "salaryMin",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "selectiveSearch",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "excludedJobs",
+          "type": "array",
+          "required": false
+        }
+      ],
+      "anyOf": [
+        {
+          "fields": [
+            "query",
+            "location",
+            "companyNames"
+          ]
+        }
+      ],
+      "priceCredits": "1.2",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/linkedin-scraper/linkedin-jobs-discover-by-keywords/",
+      "crossFieldRules": [
+        "At least one of query, location, companyNames is required."
+      ]
+    },
+    {
+      "platform": "linkedin-scraper",
+      "resource": "posts-company",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/linkedin-scraper/posts-company",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "companyUrl",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "resultLimit",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "includeComments",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "startDate",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "endDate",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "priceCredits": "1.2",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/linkedin-scraper/linkedin-posts-collect-by-company-url/",
+      "crossFieldRules": [
+        "startDate must be ≤ endDate."
+      ]
+    },
+    {
+      "platform": "linkedin-scraper",
+      "resource": "posts",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/linkedin-scraper/posts",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "profileUrl",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "resultLimit",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "includeComments",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onlyAuthoredPosts",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "startDate",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "endDate",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "priceCredits": "1.2",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/linkedin-scraper/linkedin-posts-collect-by-profile-url/",
+      "crossFieldRules": [
+        "startDate must be ≤ endDate."
+      ]
+    },
+    {
+      "platform": "linkedin-scraper",
+      "resource": "profile",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/linkedin-scraper/profile",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "profileUrl",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "priceCredits": "1.2",
+      "defaultRecordLimit": 1,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/linkedin-scraper/linkedin-profiles-collect-by-url/"
+    },
+    {
+      "platform": "naukri-scraper",
+      "resource": "company",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/naukri-scraper/company",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "companyUrl",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "priceCredits": "2",
+      "defaultRecordLimit": 1,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/naukri-scraper/naukri-companies-collect-by-company-url/"
+    },
+    {
+      "platform": "naukri-scraper",
+      "resource": "job",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/naukri-scraper/job",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "jobUrl",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "priceCredits": "2",
+      "defaultRecordLimit": 1,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/naukri-scraper/naukri-jobs-collect-by-job-url/"
+    },
+    {
+      "platform": "naukri-scraper",
+      "resource": "search",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/naukri-scraper/search",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "locations",
+          "type": "array",
+          "required": false
+        },
+        {
+          "name": "experience",
+          "type": "array",
+          "required": false
+        },
+        {
+          "name": "salary",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "sortBy",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "resultLimit",
+          "type": "number",
+          "required": false
+        }
+      ],
+      "priceCredits": "2",
+      "defaultRecordLimit": 20,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/naukri-scraper/naukri-jobs-search-jobs/"
+    },
+    {
+      "platform": "pinterest-scraper",
+      "resource": "ads",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/pinterest-scraper/ads",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "advertiserName",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "adCountryCode",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "startDate",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "endDate",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "priceCredits": "2",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/pinterest-scraper/pinterest-ads-discover-by-advertiser/",
+      "crossFieldRules": [
+        "startDate must be ≤ endDate."
+      ]
+    },
+    {
+      "platform": "pinterest-scraper",
+      "resource": "email",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/pinterest-scraper/email",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "countryCode",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "priceCredits": "2",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/pinterest-scraper/pinterest-email-leads-discover-by-keyword/"
+    },
+    {
+      "platform": "pinterest-scraper",
+      "resource": "trends-featured",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/pinterest-scraper/trends-featured",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "marketCodes",
+          "type": "array",
+          "required": true
+        },
+        {
+          "name": "interests",
+          "type": "array",
+          "required": false
+        },
+        {
+          "name": "includeBroken",
+          "type": "boolean",
+          "required": false
+        }
+      ],
+      "priceCredits": "2",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/pinterest-scraper/pinterest-featured-trends-discover-by-market/"
+    },
+    {
+      "platform": "pinterest-scraper",
+      "resource": "posts",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/pinterest-scraper/posts",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "targetRef",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "countryCode",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "startDate",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "endDate",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onlyProducts",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "includeComments",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "includeReplies",
+          "type": "boolean",
+          "required": false
+        }
+      ],
+      "priceCredits": "2",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/pinterest-scraper/pinterest-posts-collect-by-url-keyword/",
+      "crossFieldRules": [
+        "startDate must be ≤ endDate."
+      ]
+    },
+    {
+      "platform": "pinterest-scraper",
+      "resource": "profiles",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/pinterest-scraper/profiles",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "targetRef",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "countryCode",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "priceCredits": "2",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/pinterest-scraper/pinterest-profiles-collect-by-url/"
+    },
+    {
+      "platform": "pinterest-scraper",
+      "resource": "trends-search",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/pinterest-scraper/trends-search",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "marketCodes",
+          "type": "array",
+          "required": true
+        },
+        {
+          "name": "types",
+          "type": "array",
+          "required": false
+        },
+        {
+          "name": "ageBuckets",
+          "type": "array",
+          "required": false
+        },
+        {
+          "name": "genders",
+          "type": "array",
+          "required": false
+        },
+        {
+          "name": "include",
+          "type": "array",
+          "required": false
+        },
+        {
+          "name": "exclude",
+          "type": "array",
+          "required": false
+        },
+        {
+          "name": "endDate",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "priceCredits": "2",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/pinterest-scraper/pinterest-search-trends-discover-by-market/"
+    },
+    {
+      "platform": "pinterest-scraper",
+      "resource": "trends-shopping",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/pinterest-scraper/trends-shopping",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "marketCodes",
+          "type": "array",
+          "required": true
+        },
+        {
+          "name": "events",
+          "type": "array",
+          "required": false
+        },
+        {
+          "name": "endDate",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "ageBucket",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "genders",
+          "type": "array",
+          "required": false
+        },
+        {
+          "name": "topOnly",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "days",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "includeTimeSeries",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "includeDemographics",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "sortOrder",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "priceCredits": "2",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/pinterest-scraper/pinterest-shopping-trends-discover-by-market/"
+    },
+    {
+      "platform": "reddit-scraper",
+      "resource": "comments",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/reddit-scraper/comments",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "postRef",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "countryCode",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "sortBy",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "priceCredits": "2",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/reddit-scraper/reddit-comments-collect-by-post/"
+    },
+    {
+      "platform": "reddit-scraper",
+      "resource": "user-posts",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/reddit-scraper/user-posts",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "username",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "countryCode",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "sortBy",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "timeRange",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "startDate",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "endDate",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "resultLimit",
+          "type": "number",
+          "required": false
+        }
+      ],
+      "priceCredits": "2",
+      "defaultRecordLimit": 50,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/reddit-scraper/reddit-posts-collect-by-username/",
+      "crossFieldRules": [
+        "startDate must be ≤ endDate."
+      ]
+    },
+    {
+      "platform": "reddit-scraper",
+      "resource": "community-posts",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/reddit-scraper/community-posts",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "subreddit",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "countryCode",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "sortBy",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "timeRange",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "startDate",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "endDate",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "resultLimit",
+          "type": "number",
+          "required": false
+        }
+      ],
+      "priceCredits": "2",
+      "defaultRecordLimit": 50,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/reddit-scraper/reddit-posts-discover-by-community/",
+      "crossFieldRules": [
+        "startDate must be ≤ endDate."
+      ]
+    },
+    {
+      "platform": "reddit-scraper",
+      "resource": "search-posts",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/reddit-scraper/search-posts",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "countryCode",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "sortBy",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "timeRange",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "startDate",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "endDate",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "resultLimit",
+          "type": "number",
+          "required": false
+        }
+      ],
+      "priceCredits": "2",
+      "defaultRecordLimit": 50,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/reddit-scraper/reddit-posts-discover-by-keyword/",
+      "crossFieldRules": [
+        "startDate must be ≤ endDate."
+      ]
+    },
+    {
+      "platform": "snapchat-scraper",
+      "resource": "ads",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/snapchat-scraper/ads",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "advertiserName",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "adCountryCode",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "priceCredits": "2",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/snapchat-scraper/snapchat-ads-discover-by-advertiser/"
+    },
+    {
+      "platform": "snapchat-scraper",
+      "resource": "spotlight",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/snapchat-scraper/spotlight",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "postRef",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "countryCode",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "includeComments",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "includeAllComments",
+          "type": "boolean",
+          "required": false
+        }
+      ],
+      "priceCredits": "2",
+      "defaultRecordLimit": 1,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/snapchat-scraper/snapchat-content-collect-by-url/"
+    },
+    {
+      "platform": "snapchat-scraper",
+      "resource": "explore",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/snapchat-scraper/explore",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "countryCode",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "only",
+          "type": "array",
+          "required": false
+        }
+      ],
+      "priceCredits": "2",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/snapchat-scraper/snapchat-content-discover-by-keyword/"
+    },
+    {
+      "platform": "snapchat-scraper",
+      "resource": "email",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/snapchat-scraper/email",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "countryCode",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "domains",
+          "type": "array",
+          "required": false
+        },
+        {
+          "name": "resultLimit",
+          "type": "number",
+          "required": false
+        }
+      ],
+      "priceCredits": "2",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/snapchat-scraper/snapchat-email-leads-discover-by-keyword/"
+    },
+    {
+      "platform": "snapchat-scraper",
+      "resource": "profile",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/snapchat-scraper/profile",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "profileRef",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "countryCode",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "includeStories",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "includeLenses",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "includeMedia",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "includeContentMeta",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "includeSpotlight",
+          "type": "boolean",
+          "required": false
+        }
+      ],
+      "priceCredits": "2",
+      "defaultRecordLimit": 1,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/snapchat-scraper/snapchat-profiles-collect-by-username/"
+    },
+    {
+      "platform": "threads-scraper",
+      "resource": "posts",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/threads-scraper/posts",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "postUrl",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "commentSortBy",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "priceCredits": "2",
+      "defaultRecordLimit": 1,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/threads-scraper/threads-posts-collect-by-post-url/"
+    },
+    {
+      "platform": "threads-scraper",
+      "resource": "user-posts",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/threads-scraper/user-posts",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "profileUrl",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "startDate",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "endDate",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "resultLimit",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "commentSortBy",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "priceCredits": "2",
+      "defaultRecordLimit": 50,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/threads-scraper/threads-posts-collect-by-profile-url/",
+      "crossFieldRules": [
+        "startDate must be ≤ endDate."
+      ]
+    },
+    {
+      "platform": "threads-scraper",
+      "resource": "profiles",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/threads-scraper/profiles",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "profileUrl",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "postLimit",
+          "type": "number",
+          "required": false
+        }
+      ],
+      "priceCredits": "2",
+      "defaultRecordLimit": 1,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/threads-scraper/threads-profiles-collect-by-profile-url/"
+    },
+    {
+      "platform": "tiktok-scraper",
+      "resource": "comments",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/tiktok-scraper/comments",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "videoUrl",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "resultLimit",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "includeReplies",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "replyLimit",
+          "type": "number",
+          "required": false
+        }
+      ],
+      "priceCredits": "1.2",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/tiktok-scraper/tiktok-comments-collect-by-video-url/",
+      "crossFieldRules": [
+        "replyLimit is required when includeReplies = true."
+      ]
+    },
+    {
+      "platform": "tiktok-scraper",
+      "resource": "profile-url",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/tiktok-scraper/profile-url",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "profileUrl",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "proxyCountryCode",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "priceCredits": "1.2",
+      "defaultRecordLimit": 1,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/tiktok-scraper/tiktok-profiles-collect-by-url/"
+    },
+    {
+      "platform": "tiktok-scraper",
+      "resource": "profile",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/tiktok-scraper/profile",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "username",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "proxyCountryCode",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "priceCredits": "1.2",
+      "defaultRecordLimit": 1,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/tiktok-scraper/tiktok-profiles-collect-by-username/"
+    },
+    {
+      "platform": "tiktok-scraper",
+      "resource": "videos",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/tiktok-scraper/videos",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "username",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "sortBy",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "startDate",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "endDate",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "proxyCountryCode",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "priceCredits": "1.2",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/tiktok-scraper/tiktok-videos-collect-by-username/",
+      "crossFieldRules": [
+        "startDate must be ≤ endDate."
+      ]
+    },
+    {
+      "platform": "tiktok-scraper",
+      "resource": "hashtag",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/tiktok-scraper/hashtag",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "hashtag",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "country",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "priceCredits": "1.2",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/tiktok-scraper/tiktok-videos-discover-by-hashtag/"
+    },
+    {
+      "platform": "tiktok-scraper",
+      "resource": "search",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/tiktok-scraper/search",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "excludedPosts",
+          "type": "array",
+          "required": false
+        }
+      ],
+      "priceCredits": "1.2",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/tiktok-scraper/tiktok-videos-discover-by-keyword/"
+    },
+    {
+      "platform": "x-scraper",
+      "resource": "posts",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/x-scraper/posts",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "username",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "startDate",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "endDate",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "resultLimit",
+          "type": "number",
+          "required": false
+        }
+      ],
+      "priceCredits": "0.45",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/x-twitter-scraper/x-posts-collect-by-username/",
+      "crossFieldRules": [
+        "startDate must be ≤ endDate."
+      ]
+    },
+    {
+      "platform": "x-scraper",
+      "resource": "profile",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/x-scraper/profile",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "username",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "postLimit",
+          "type": "number",
+          "required": false
+        }
+      ],
+      "priceCredits": "0.45",
+      "defaultRecordLimit": 1,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/x-twitter-scraper/x-profiles-collect-by-username/"
+    },
+    {
+      "platform": "youtube-scraper",
+      "resource": "profiles",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/youtube-scraper/profiles",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "channelUrl",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "priceCredits": "1.2",
+      "defaultRecordLimit": 1,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/youtube-scraper/youtube-channels-collect-by-url/"
+    },
+    {
+      "platform": "youtube-scraper",
+      "resource": "comments",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/youtube-scraper/comments",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "videoUrl",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "sortBy",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "resultLimit",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "replyLimit",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "countryCode",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "priceCredits": "2",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/youtube-scraper/youtube-comments-collect-by-video-url/"
+    },
+    {
+      "platform": "youtube-scraper",
+      "resource": "detail",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/youtube-scraper/detail",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "videoUrl",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "countryCode",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "priceCredits": "1.2",
+      "defaultRecordLimit": 1,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/youtube-scraper/youtube-videos-collect-by-url/"
+    },
+    {
+      "platform": "amazon-scraper",
+      "resource": "comments",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/amazon-scraper/comments",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "productUrl",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "excludedReviewerIds",
+          "type": "array",
+          "required": false
+        }
+      ],
+      "priceCredits": "0.55",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/amazon-scraper/comments/"
+    },
+    {
+      "platform": "instagram-scraper",
+      "resource": "stories",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/instagram-scraper/stories",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "username",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "resultLimit",
+          "type": "number",
+          "required": false
+        }
+      ],
+      "priceCredits": "1.2",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/instagram-scraper/stories/"
+    },
+    {
+      "platform": "mercadolivre-scraper",
+      "resource": "product",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/mercadolivre-scraper/product",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "productRef",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "marketplaceSite",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "priceCredits": "2",
+      "defaultRecordLimit": 1,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/mercadolivre-scraper/product/"
+    },
+    {
+      "platform": "mercadolivre-scraper",
+      "resource": "reviews",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/mercadolivre-scraper/reviews",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "productRef",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "marketplaceSite",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "reviewTimeRange",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "reviewStartDate",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "reviewEndDate",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "anyOf": [
+        {
+          "fields": [
+            "reviewTimeRange",
+            "reviewStartDate"
+          ]
+        }
+      ],
+      "priceCredits": "2",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/mercadolivre-scraper/reviews/",
+      "crossFieldRules": [
+        "At least one of reviewTimeRange, reviewStartDate is required.",
+        "reviewStartDate must be ≤ reviewEndDate."
+      ]
+    },
+    {
+      "platform": "tokopedia-scraper",
+      "resource": "shop-products",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/tokopedia-scraper/shop-products",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "shopUrl",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "priceCredits": "2",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/tokopedia-scraper/shop-products/"
+    },
+    {
+      "platform": "tokopedia-scraper",
+      "resource": "reviews",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/tokopedia-scraper/reviews",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "productUrl",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "reviewTimeRange",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "reviewStartDate",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "reviewEndDate",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "anyOf": [
+        {
+          "fields": [
+            "reviewTimeRange",
+            "reviewStartDate",
+            "reviewEndDate"
+          ]
+        }
+      ],
+      "priceCredits": "2",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/tokopedia-scraper/reviews/",
+      "crossFieldRules": [
+        "At least one of reviewTimeRange, reviewStartDate, reviewEndDate is required.",
+        "reviewStartDate must be ≤ reviewEndDate."
+      ]
+    },
+    {
+      "platform": "tokopedia-scraper",
+      "resource": "shop-reviews",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/tokopedia-scraper/shop-reviews",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "shopUrl",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "reviewTimeRange",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "reviewStartDate",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "reviewEndDate",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "anyOf": [
+        {
+          "fields": [
+            "reviewTimeRange",
+            "reviewStartDate",
+            "reviewEndDate"
+          ]
+        }
+      ],
+      "priceCredits": "2",
+      "defaultRecordLimit": 100,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/tokopedia-scraper/shop-reviews/",
+      "crossFieldRules": [
+        "At least one of reviewTimeRange, reviewStartDate, reviewEndDate is required.",
+        "reviewStartDate must be ≤ reviewEndDate."
+      ]
+    },
+    {
+      "platform": "yahoo-shopping-scraper",
+      "resource": "search",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/yahoo-shopping-scraper/search",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "resultLimit",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "endPage",
+          "type": "number",
+          "required": false
+        }
+      ],
+      "priceCredits": "2",
+      "defaultRecordLimit": 30,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/yahoo-shopping-scraper/search/"
+    },
+    {
+      "platform": "yahoo-shopping-scraper",
+      "resource": "product",
+      "family": "scraper",
+      "method": "POST",
+      "path": "/v2/scraper/yahoo-shopping-scraper/product",
+      "requestFieldContainer": "targets",
+      "fields": [
+        {
+          "name": "productUrl",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "includeReviews",
+          "type": "boolean",
+          "required": false
+        }
+      ],
+      "priceCredits": "2",
+      "defaultRecordLimit": 1,
+      "docsUrl": "https://antsdata.com/en/scraping-academy/yahoo-shopping-scraper/product/"
+    },
+    {
+      "platform": "google",
+      "resource": "ads-advertiser",
+      "family": "serp",
+      "method": "POST",
+      "path": "/v2/serp/google/ads-advertiser",
+      "requestFieldContainer": "input",
+      "fields": [
+        {
+          "name": "advertiserId",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "docsUrl": "https://antsdata.com/en/scraping-academy/google-serp-api/ads-advertiser/"
+    },
+    {
+      "platform": "google",
+      "resource": "ads-suggestions",
+      "family": "serp",
+      "method": "POST",
+      "path": "/v2/serp/google/ads-suggestions",
+      "requestFieldContainer": "input",
+      "fields": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "docsUrl": "https://antsdata.com/en/scraping-academy/google-serp-api/ads-suggestions/"
+    }
+  ]
+}
